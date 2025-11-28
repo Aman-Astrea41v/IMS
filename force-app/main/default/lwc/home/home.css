@@ -1,0 +1,481 @@
+/* --- General Container --- */
+.container {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    max-width: 900px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    padding: 2rem;
+    color: #0f172a;
+}
+
+/* --- Main Header --- */
+.main-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+.header-icon-wrapper {
+    background-color: #ecfeff;
+    padding: 10px;
+    border-radius: 12px;
+    animation: fadeInDown 0.6s ease-out;
+}
+
+.header-icon {
+    color: #06b6d4;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0;
+    color: #0f172a;
+    animation: fadeInRight 0.6s ease-out 0.1s both;
+}
+
+.header-text p {
+    margin: 0;
+    font-size: 0.875rem;
+    color: #64748b;
+    animation: fadeInRight 0.6s ease-out 0.2s both;
+}
+
+.description {
+    color: #64748b;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 3rem;
+    max-width: 800px;
+    animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+/* --- Keyframe Animations --- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInRight {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        max-height: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        max-height: 2000px;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* --- Timeline Structure --- */
+.path-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding-bottom: 3rem;
+}
+
+/* --- Path Step --- */
+.path-step {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Staggered animation for cards */
+.path-step:nth-child(1) > div:first-child {
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+.path-step:nth-child(2) > div:first-child {
+    animation: fadeInUp 0.6s ease-out 0.3s both;
+}
+
+.path-step:nth-child(3) > div:first-child {
+    animation: fadeInUp 0.6s ease-out 0.5s both;
+}
+
+/* --- Universal Card Styles --- */
+.path-step > div:first-child {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    width: 100%;
+    max-width: 800px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+    margin-bottom: 1rem;
+}
+
+/* Hover effect for all cards */
+.path-step > div:first-child:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
+
+/* Expanded card state - applies to all expanded cards */
+.path-step > div.true {
+    border: 2px solid #06b6d4;
+    box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.2), 0 8px 10px -6px rgba(6, 182, 212, 0.1);
+    animation: scaleIn 0.3s ease-out;
+}
+
+/* --- Card Header --- */
+.card-header {
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.card-title-group {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+/* --- Universal Icon Box Styles --- */
+.icon-box {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    background-color: #ecfeff;
+    color: #06b6d4;
+}
+
+.icon-box:hover {
+    transform: rotate(5deg) scale(1.1);
+}
+
+.icon-animated {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* Different colors for different step types */
+.path-step:nth-child(1) .icon-box {
+    background-color: #ecfeff;
+    color: #06b6d4;
+}
+
+.path-step:nth-child(2) .icon-box {
+    background-color: #fefce8;
+    color: #eab308;
+}
+
+.path-step:nth-child(3) .icon-box {
+    background-color: #eff6ff;
+    color: #3b82f6;
+}
+
+/* --- Title Text --- */
+.title-text h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: #0f172a;
+    transition: color 0.3s ease;
+}
+
+.title-text p {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 0 0 8px 0;
+}
+
+/* Universal subtext style */
+.subtext { 
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    color: #06b6d4; 
+}
+
+/* Different colors for different steps */
+.path-step:nth-child(2) .subtext {
+    color: #eab308;
+}
+
+.path-step:nth-child(3) .subtext {
+    color: #06b6d4;
+}
+
+/* --- Chevron with rotation animation --- */
+.chevron { 
+    color: #64748b;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Rotate chevron when card is expanded */
+.path-step > div.true .chevron {
+    transform: rotate(180deg);
+}
+
+/* --- Card Body with Animation --- */
+.card-body {
+    padding: 0 1.5rem 1.5rem 1.5rem;
+    border-top: 1px solid #e2e8f0;
+    animation: slideDown 0.4s ease-out;
+}
+
+/* --- Subtopic Styles --- */
+.subtopic-container {
+    margin-bottom: 1.5rem;
+}
+
+.subtopic-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.subtopic-header:hover {
+    background-color: #f8fafc;
+}
+
+.subtopic-header h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.subtopic-header:hover h3 {
+    color: #06b6d4;
+}
+
+/* Subtopic chevron */
+.subtopic-chevron {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Rotate subtopic chevron when expanded */
+.subtopic-container:has(.resources-section) .subtopic-chevron {
+    transform: rotate(180deg);
+}
+
+.subtopic-desc {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-bottom: 1rem;
+    padding: 0 0.75rem;
+}
+
+/* --- Resources Section with Animation --- */
+.resources-section {
+    margin-bottom: 1.5rem;
+    padding: 0 0.75rem;
+    animation: fadeInUp 0.4s ease-out;
+}
+
+.resource-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 1rem;
+}
+
+.resource-label svg { 
+    color: #06b6d4; 
+}
+
+/* --- Resource Items with Staggered Animation --- */
+.resource-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 50px;
+    margin-bottom: 0.75rem;
+    background-color: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    animation: fadeInLeft 0.5s ease-out both;
+}
+
+/* Staggered animation delays */
+.resource-item:nth-child(2) {
+    animation-delay: 0.1s;
+}
+
+.resource-item:nth-child(3) {
+    animation-delay: 0.2s;
+}
+
+.resource-item:nth-child(4) {
+    animation-delay: 0.3s;
+}
+
+.resource-item:hover {
+    background-color: #f8fafc;
+    border-color: #06b6d4;
+    transform: translateX(5px);
+    box-shadow: 0 4px 6px -1px rgba(6, 182, 212, 0.1);
+}
+
+/* --- Resource Icon Circle --- */
+.res-icon-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+    background-color: #ecfeff;
+    color: #06b6d4;
+}
+
+.resource-item:hover .res-icon-circle {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* --- Resource Details --- */
+.res-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.res-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #0f172a;
+    transition: color 0.3s ease;
+}
+
+.resource-item:hover .res-title {
+    color: #06b6d4;
+}
+
+.res-type {
+    font-size: 0.75rem;
+    color: #64748b;
+}
+
+/* --- Straight Connector Lines --- */
+.connector-line {
+    width: 2px;
+    height: 2rem;
+    background: linear-gradient(to bottom, #e2e8f0 50%, transparent 50%);
+    background-size: 2px 8px;
+    margin: 0 auto;
+    opacity: 0;
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.path-step:nth-child(1) .connector-line {
+    animation-delay: 0.4s;
+}
+
+.path-step:nth-child(2) .connector-line {
+    animation-delay: 0.6s;
+}
+
+/* --- Footer Message --- */
+.footer-msg {
+    text-align: center;
+    color: #64748b;
+    font-size: 0.875rem;
+    margin-top: 2rem;
+    font-weight: 500;
+    animation: fadeInUp 0.6s ease-out 0.8s both;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem;
+    }
+    
+    .path-step > div:first-child {
+        max-width: 100%;
+    }
+}
